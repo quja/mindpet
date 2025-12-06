@@ -1,0 +1,232 @@
+/* app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens */
+:root{
+  --brand-500: #2563eb;
+  --mindpet-bg: linear-gradient(135deg,#071026,#071026);
+  --mindpet-text-color: #ffffff;
+  --card-bg: rgba(7,10,20,0.6);
+  --card-border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* ensure full viewport bg */
+html, body, #__next, .app-root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  background: var(--mindpet-bg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+  transition: background 420ms ease, color 340ms ease;
+  color: var(--mindpet-text-color);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.app-root {
+  min-height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.card-surface {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 12px;
+  border: var(--card-border);
+}
+
+[data-theme="neutral"] {
+  --card-bg: rgba(255,255,255,0.95);
+  --card-border: 1px solid rgba(10,10,10,0.06);
+  --mindpet-text-color: #071026;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+.btn-cta { background: var(--brand-500); color: #fff; }
+.btn-ghost { background: transparent; color: var(--mindpet-text-color); border: 1px solid rgba(255,255,255,0.08); }
+.btn-soft { background: rgba(255,255,255,0.9); color: #071026; border: 1px solid rgba(10,10,10,0.04); }
+
+.app-header {
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 32px;
+  box-sizing: border-box;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.pet-wrapper {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Animations ---------- */
+
+/* bob (gentle sway) */
+@keyframes bob {
+  0% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-4px) rotate(-1deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(-3px) rotate(1deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* stronger bounce */
+@keyframes bounce {
+  0% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-18px) scale(1.03); }
+  50% { transform: translateY(0) scale(0.995); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* glow pulse */
+@keyframes glow {
+  0% { box-shadow: 0 0 0px rgba(255,255,255,0); }
+  50% { box-shadow: 0 0 18px rgba(16,185,129,0.22); }
+  100% { box-shadow: 0 0 0px rgba(255,255,255,0); }
+}
+
+/* rain drop (css repeated pattern) */
+@keyframes rain-fall {
+  0% { background-position: 0 -10vh; opacity: 0.7; }
+  100% { background-position: 0 110vh; opacity: 0.1; }
+}
+
+/* heart float */
+@keyframes heart-float {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  10% { opacity: 1; }
+  60% { transform: translateY(-80px) scale(1); opacity: 1; }
+  100% { transform: translateY(-160px) scale(0.6); opacity: 0; }
+}
+
+/* Class mappings used by JS/React */
+/* default gentle bob */
+.pet-anim--idle {
+  animation: bob 4.4s ease-in-out infinite;
+  transform-origin: 50% 60%;
+  will-change: transform;
+}
+
+/* more active */
+.pet-anim--active {
+  animation: bob 2.6s ease-in-out infinite;
+}
+
+/* energetic (bounce on interval) */
+.pet-anim--energetic {
+  animation: bounce 1200ms cubic-bezier(.2,.8,.2,1) infinite;
+}
+
+/* glow when high XP */
+.pet-glow {
+  animation: glow 2000ms ease-in-out infinite;
+  border-radius: 16px;
+}
+
+/* rain overlay — uses repeating linear gradients to simulate drops */
+.overlay-rain {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(transparent 60%, rgba(255,255,255,0.03) 61%),
+    linear-gradient(transparent 70%, rgba(255,255,255,0.02) 71%);
+  background-size: 3px 24px, 2px 30px;
+  opacity: 0.0;
+  animation: rain-fade 1s linear forwards;
+}
+
+/* animate repeated falling movement */
+.overlay-rain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(180deg, rgba(255,255,255,0.06) 0 2px, transparent 2px 10px);
+  background-size: 6px 20px;
+  animation: rain-fall 1.6s linear infinite;
+  opacity: 0.75;
+}
+
+/* show/hide rain */
+.pet-overlay--rain {
+  opacity: 1;
+}
+
+/* hearts overlay container */
+.overlay-hearts {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
+}
+
+/* heart element */
+.overlay-hearts .heart {
+  position: absolute;
+  bottom: 20px;
+  font-size: 18px;
+  transform-origin: center;
+  animation: heart-float 2200ms ease-in-out infinite;
+  opacity: 0;
+  filter: drop-shadow(0 6px 8px rgba(0,0,0,0.25));
+}
+
+/* slightly offset each heart using nth-child to create variety */
+.overlay-hearts .heart:nth-child(1) { left: 20%; animation-delay: 0ms; }
+.overlay-hearts .heart:nth-child(2) { left: 40%; animation-delay: 260ms; transform: scale(1.1); }
+.overlay-hearts .heart:nth-child(3) { left: 60%; animation-delay: 520ms; transform: scale(0.95); }
+.overlay-hearts .heart:nth-child(4) { left: 80%; animation-delay: 880ms; transform: scale(1.05); }
+
+/* small neutral badge styles */
+.mood-badge { font-size: 13px; padding: 6px 8px; border-radius: 8px; }
+
+/* responsive adjustments */
+@media (max-width: 880px) {
+  .container { padding: 12px; }
+  .app-header { padding: 8px 12px; height: 76px; }
+  .pet-wrapper { width: 140px; height: 140px; }
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
