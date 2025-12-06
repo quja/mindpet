@@ -1,8 +1,28 @@
-﻿node_modules
+﻿# Node / build
+node_modules
 .next
+/dist
+build
+out
+
+# Env
 .env.local
 .env.*.local
-dist
+.env
+
+# Editor/OS
 .vscode
 .DS_Store
+Thumbs.db
+
+# Generated / tooling
 coverage
+*.log
+
+# Backups / user artifacts — не добавлять в репозиторий
+replacements.txt
+repo-backup.bundle
+storage-remaining.txt
+storage-usage.txt
+*.bundle
+*.bak
