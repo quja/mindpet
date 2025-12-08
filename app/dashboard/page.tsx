@@ -35,7 +35,7 @@ export default function DashboardPage() {
 
   return (
     <main style={{ padding: 24 }}>
-      <h1>MindPet — Главное меню</h1>
+      <h1>Главное меню</h1>
 
       <section style={{ marginTop: 16 }}>
         <h2>Текущий питомец</h2>

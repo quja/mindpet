@@ -206,33 +206,6 @@ export default function HomePage() {
 
   return (
     <div style={wrapperStyle}>
-      <header className="app-header" role="banner" style={{ color: textColor }}>
-        <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
-          <div style={{ fontWeight: 800, fontSize: 20, color: textColor }}>MindPet</div>
-          <div style={{ opacity: 0.85, fontSize: 13, color: textColor }}>
-            Отслеживай настроение, веди дневник и заботься о питомце.
-          </div>
-        </div>
-
-        <div style={{ display: "flex", gap: 8 }}>
-          {THEMES.map((t) => (
-            <button
-              key={t.id}
-              onClick={() => onThemeClick(t.id)}
-              title={t.label}
-              style={{
-                width: 44,
-                height: 44,
-                borderRadius: 10,
-                border: themeId === t.id ? `2px solid ${textColor}` : subtleBorder,
-                background: t.bg,
-                cursor: "pointer",
-              }}
-            />
-          ))}
-        </div>
-      </header>
-
       <main style={pageContainer}>
         {/* LEFT */}
         <div style={leftColStyle}>
