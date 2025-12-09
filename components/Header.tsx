@@ -2,20 +2,24 @@
 "use client";
 
 import React from "react";
-import { clearAll } from "../lib/localStore";
+import Link from "next/link";
+import PaletteSelector from "./PaletteSelector";
 
 /**
- * Header with Reset Cache + Sync (opt-in).
- * Reset clears localForage + localStorage keys used by the app.
+ * Header layout — три зоны:
+ *  - left spacer (для визуального баланса)
+ *  - center: бренд (ближе к центру экрана)
+ *  - right: palette + controls
+ *
+ * Цвет текста синхронизируется с --app-text-color, установленным inline-скриптом/PaletteSelector/ThemeClient.
  */
 
 export default function Header() {
   async function resetCache() {
     if (!confirm("Вы уверены? Это удалит локальные данные (питомец, записи, достижения).")) return;
     try {
-      // use library clearAll (wraps localforage instance)
-      await clearAll();
-      // remove onboarding flags etc.
+      const { default: localforage } = await import("localforage");
+      await localforage.clear();
       localStorage.removeItem("onboard_seen");
       localStorage.removeItem("mindpet_gang_token");
       alert("Кэш очищен. Страница будет перезагружена.");
@@ -27,28 +31,75 @@ export default function Header() {
   }
 
   return (
-    <header className="flex items-center justify-between py-4">
-      <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">MindPet</h1>
-        <p className="text-sm text-slate-500">Отслеживай настроение и заботься о питомце</p>
+    <header
+      style={{
+        position: "sticky",
+        top: 0,
+        zIndex: 110,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: 12,
+        padding: "12px 18px",
+        boxSizing: "border-box",
+        backdropFilter: "saturate(120%) blur(6px)",
+        WebkitBackdropFilter: "saturate(120%) blur(6px)",
+        borderBottom: "1px solid rgba(0,0,0,0.06)",
+        background: "linear-gradient(rgba(255,255,255,0.02), rgba(255,255,255,0.02))",
+      }}
+    >
+      {/* left spacer */}
+      <div style={{ flex: 1 }} />
+
+      {/* center: brand */}
+      <div style={{ flex: 0, textAlign: "center", pointerEvents: "none" }}>
+        <div style={{ display: "inline-block", textAlign: "left", pointerEvents: "auto" }}>
+          <div style={{ fontWeight: 800, fontSize: 18, color: "var(--app-text-color, #fff)", lineHeight: 1 }}>
+            MindPet
+          </div>
+          <div style={{ fontSize: 12, opacity: 0.95, color: "var(--app-text-color, rgba(255,255,255,0.9))", marginTop: 2 }}>
+            Отслеживай настроение, веди дневник и заботься о питомце
+          </div>
+        </div>
       </div>
 
-      <div className="flex items-center gap-2">
-        <button
-          className="px-3 py-2 rounded bg-slate-100 text-sm text-slate-700 hover:bg-slate-200"
-          onClick={() => alert("Sync: опция доступна при включении бэкапа (opt-in).")}
-          title="Включить опциональный бэкап"
-        >
-          Sync
-        </button>
+      {/* right: palette + small controls */}
+      <div style={{ flex: 1, display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 10 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <PaletteSelector size={36} />
+        </div>
 
-        <button
-          className="px-3 py-2 rounded bg-red-500 text-white text-sm hover:bg-red-600"
-          onClick={resetCache}
-          title="Сбросить локальный кэш приложения"
-        >
-          Reset Cache
-        </button>
+        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+          <button
+            onClick={() => alert("Sync: опция доступна при включении бэкапа (opt-in).")}
+            title="Включить опциональный бэкап"
+            style={{
+              padding: "8px 10px",
+              borderRadius: 8,
+              border: "1px solid rgba(0,0,0,0.06)",
+              background: "transparent",
+              color: "var(--app-text-color, #fff)",
+              cursor: "pointer",
+            }}
+          >
+            Sync
+          </button>
+
+          <button
+            onClick={resetCache}
+            title="Сбросить локальный кэш приложения"
+            style={{
+              padding: "8px 10px",
+              borderRadius: 8,
+              border: "1px solid rgba(0,0,0,0.06)",
+              background: "transparent",
+              color: "var(--app-text-color, #fff)",
+              cursor: "pointer",
+            }}
+          >
+            Reset Cache
+          </button>
+        </div>
       </div>
     </header>
   );
